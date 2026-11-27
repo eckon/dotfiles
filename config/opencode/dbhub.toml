@@ -1,11 +1,14 @@
+# =============================================================
+# Farm data DB - dev
+# =============================================================
 [[sources]]
-id = "helloworld_dev"
-description = "HelloWorld data DB (dev, Azure Postgres)"
+id = "farm_data_dev"
+description = "Farm data DB (dev, Azure Postgres)"
 type = "postgres"
-host = "apollo-helloworld-data-pgflex-serv-dev.postgres.database.azure.com"
+host = "apollo-farm-data-pgflex-dev.postgres.database.azure.com"
 port = 5432
-database = "helloworld-data-db"
-user = "niklasmeyer@bigdutchman.com"
+database = "farm-data-db"
+user = "apollo_team_vechta_readonly"
 password = "${PGPASSWORD}"
 sslmode = "require"
 lazy = true
@@ -13,14 +16,169 @@ query_timeout = 30
 
 [[tools]]
 name = "execute_sql"
-source = "helloworld_dev"
+source = "farm_data_dev"
 readonly = true
 max_rows = 1000
 
 [[tools]]
 name = "search_objects"
-source = "helloworld_dev"
+source = "farm_data_dev"
 
 [[tools]]
 name = "explain_sql"
-source = "helloworld_dev"
+source = "farm_data_dev"
+
+
+# =============================================================
+# Farm data DB - prod
+# =============================================================
+[[sources]]
+id = "farm_data_prod"
+description = "Farm data DB (prod, Azure Postgres)"
+type = "postgres"
+host = "apollo-farm-data-pgflex-prod.postgres.database.azure.com"
+port = 5432
+database = "farm-data-db"
+user = "apollo_team_vechta_readonly"
+password = "${PGPASSWORD}"
+sslmode = "require"
+lazy = true
+query_timeout = 30
+
+[[tools]]
+name = "execute_sql"
+source = "farm_data_prod"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "search_objects"
+source = "farm_data_prod"
+
+[[tools]]
+name = "explain_sql"
+source = "farm_data_prod"
+
+
+# =============================================================
+# Members data DB - dev
+# =============================================================
+[[sources]]
+id = "members_data_dev"
+description = "Members data DB (dev, Azure Postgres)"
+type = "postgres"
+host = "members-data-pgflex-serv-dev.postgres.database.azure.com"
+port = 5432
+database = "members-data-db"
+user = "apollo_team_vechta_readonly"
+password = "${PGPASSWORD}"
+sslmode = "require"
+lazy = true
+query_timeout = 30
+
+[[tools]]
+name = "execute_sql"
+source = "members_data_dev"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "search_objects"
+source = "members_data_dev"
+
+[[tools]]
+name = "explain_sql"
+source = "members_data_dev"
+
+
+# =============================================================
+# Members data DB - prod
+# =============================================================
+[[sources]]
+id = "members_data_prod"
+description = "Members data DB (prod, Azure Postgres)"
+type = "postgres"
+host = "members-data-pgflex-serv-prod.postgres.database.azure.com"
+port = 5432
+database = "members-data-db"
+user = "apollo_team_vechta_readonly"
+password = "${PGPASSWORD}"
+sslmode = "require"
+lazy = true
+query_timeout = 30
+
+[[tools]]
+name = "execute_sql"
+source = "members_data_prod"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "search_objects"
+source = "members_data_prod"
+
+[[tools]]
+name = "explain_sql"
+source = "members_data_prod"
+
+
+# =============================================================
+# Legal entity management data DB - dev
+# =============================================================
+[[sources]]
+id = "legal_entity_mgmt_dev"
+description = "Legal entity management data DB (dev, Azure Postgres)"
+type = "postgres"
+host = "apollo-legal-entity-management-data-pgflex-serv-dev.postgres.database.azure.com"
+port = 5432
+database = "apollo-legal-entity-management-data-db"
+user = "apollo_team_vechta_readonly"
+password = "${PGPASSWORD}"
+sslmode = "require"
+lazy = true
+query_timeout = 30
+
+[[tools]]
+name = "execute_sql"
+source = "legal_entity_mgmt_dev"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "search_objects"
+source = "legal_entity_mgmt_dev"
+
+[[tools]]
+name = "explain_sql"
+source = "legal_entity_mgmt_dev"
+
+
+# =============================================================
+# Legal entity management data DB - prod
+# =============================================================
+[[sources]]
+id = "legal_entity_mgmt_prod"
+description = "Legal entity management data DB (prod, Azure Postgres)"
+type = "postgres"
+host = "apollo-legal-entity-management-data-pgflex-serv-prod.postgres.database.azure.com"
+port = 5432
+database = "apollo-legal-entity-management-data-db"
+user = "apollo_team_vechta_readonly"
+password = "${PGPASSWORD}"
+sslmode = "require"
+lazy = true
+query_timeout = 30
+
+[[tools]]
+name = "execute_sql"
+source = "legal_entity_mgmt_prod"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "search_objects"
+source = "legal_entity_mgmt_prod"
+
+[[tools]]
+name = "explain_sql"
+source = "legal_entity_mgmt_prod"
