@@ -78,7 +78,7 @@
           "-c",
           "PGPASSWORD=\"$(az account get-access-token --resource-type oss-rdbms --query accessToken -o tsv)\" exec npx -y @bytebase/dbhub@latest --config ~/.config/opencode/dbhub.toml",
         ],
-        "disabled": true,
+        "disabled": false,
       },
       "chrome-devtools": {
         "type": "local",

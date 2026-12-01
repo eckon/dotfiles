@@ -41,7 +41,7 @@
       "src": "https://github.com/kylechui/nvim-surround"
     },
     "nvim-tree.lua": {
-      "rev": "2b36f4a7bfbd1c5fb522770fc060aad7cf75ed73",
+      "rev": "5e2baa1eac757e25d707e926348524e7ae3b2b81",
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
@@ -57,11 +57,11 @@
       "src": "https://github.com/stevearc/quicker.nvim"
     },
     "render-markdown.nvim": {
-      "rev": "28563120aa66efcbe35764fe74323977c0b45186",
+      "rev": "54380ca2a56c2b4d87e6225bcbd4acc9e2411392",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "schemastore.nvim": {
-      "rev": "b3025386000bbaacb3d63565011f33e726084116",
+      "rev": "e533fc80d4c206788935344f572f4db40846fad7",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "snacks.nvim": {

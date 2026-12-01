@@ -182,3 +182,65 @@ source = "legal_entity_mgmt_prod"
 [[tools]]
 name = "explain_sql"
 source = "legal_entity_mgmt_prod"
+
+
+# =============================================================
+# CameraManager data DB - dev
+# =============================================================
+[[sources]]
+id = "cameramanager_data_dev"
+description = "Camera Manager data DB (dev, Azure Postgres)"
+type = "postgres"
+host = "apollo-cameramanager-data-pgflex-dev.postgres.database.azure.com"
+port = 5432
+database = "cameramanager-data-db"
+user = "apollo_team_vechta_readonly"
+password = "${PGPASSWORD}"
+sslmode = "require"
+lazy = true
+query_timeout = 30
+
+[[tools]]
+name = "execute_sql"
+source = "cameramanager_data_dev"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "search_objects"
+source = "cameramanager_data_dev"
+
+[[tools]]
+name = "explain_sql"
+source = "cameramanager_data_dev"
+
+
+# =============================================================
+# CameraManager data DB - prod
+# =============================================================
+[[sources]]
+id = "cameramanager_data_prod"
+description = "Camera Manager data DB (prod, Azure Postgres)"
+type = "postgres"
+host = "apollo-cameramanager-data-pgflex-prod.postgres.database.azure.com"
+port = 5432
+database = "cameramanager-data-db"
+user = "apollo_team_vechta_readonly"
+password = "${PGPASSWORD}"
+sslmode = "require"
+lazy = true
+query_timeout = 30
+
+[[tools]]
+name = "execute_sql"
+source = "cameramanager_data_prod"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "search_objects"
+source = "cameramanager_data_prod"
+
+[[tools]]
+name = "explain_sql"
+source = "cameramanager_data_prod"
