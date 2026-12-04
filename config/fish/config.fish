@@ -87,4 +87,4 @@ abbr --add --command git S \
 # create/switch to a worktree and start a review process (currently via work used ai agent)
 abbr --add review \
      --set-cursor \
-     --position anywhere "wt switch % && opencode --prompt \"review this PR\""
+     --position anywhere "git fetch --all && wt switch % && opencode --prompt \"review this PR\""
