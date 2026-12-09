@@ -12,7 +12,7 @@
   paging       = always
 
 [rerere]
-  enable = true
+  enabled = true
 
 [log]
   abbrevCommit = true
