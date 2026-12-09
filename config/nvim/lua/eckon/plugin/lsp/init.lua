@@ -95,33 +95,21 @@ autocmd("lspattach", {
 autocmd("LspProgress", {
   desc = "Show LSP progress independent on notifier",
   callback = function(ev)
-    local progress = {
+    local value = ev.data.params.value
+    if type(value) ~= "table" then
+      return
+    end
+
+    -- one message per progress token, so parallel progresses do not overwrite each other
+    local is_done = value.kind == "end"
+    vim.api.nvim_echo({ { value.message or (is_done and "Done" or "Processing") } }, false, {
+      id = ("lsp.%s.%s"):format(ev.data.client_id, ev.data.params.token),
       kind = "progress",
-      status = "running",
-      title = "LspProgress",
-      id = "LspProgress",
       source = "Lsp",
-    }
-
-    local kind = ev.data.params.value.kind
-    if kind == "end" then
-      -- overwrite message with a success message to finish progress
-      progress.status = "success"
-      vim.api.nvim_echo({ { "Done" } }, false, progress)
-      return
-    end
-
-    -- use nvim_echo to allow overwriting and passing the percentage of previous messages via `id` and `percent`
-    local percentage, description = vim.lsp.status():match("(%d+)%%:%s*(.*)")
-
-    -- some lsps might not return anything, to not break the messages, and just show status update message
-    if description == nil then
-      vim.api.nvim_echo({ { "Processing" } }, false, progress)
-      return
-    end
-
-    progress.percent = tonumber(percentage)
-    vim.api.nvim_echo({ { description } }, false, progress)
+      title = value.title,
+      status = is_done and "success" or "running",
+      percent = value.percentage,
+    })
   end,
   group = augroup,
 })
