@@ -104,4 +104,4 @@ vim.diagnostic.config({
 -- TODO: experimental feature, update accordingly to breaking changes etc.
 -- this will most likely be a basic feature toggle or enabled by default
 -- NOTE: to open messages use `:messages` or use `g<` also works for other pagers (like `:map` etc)
-require("vim._core.ui2").enable({ enable = true, msg = { target = "msg" } })
+require("vim._core.ui2").enable({ enable = true, msg = { targets = "msg" } })
