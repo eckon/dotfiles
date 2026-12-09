@@ -58,7 +58,7 @@ M.open_scratch = function(content, opts)
   vim.bo[buf].swapfile = false
   vim.bo[buf].filetype = opts.filetype or ""
   vim.api.nvim_buf_set_name(buf, ("scratch://%s/%s"):format(vim.fn.tempname(), "buffer"))
-  vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(content, "\n"))
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, content)
   vim.bo[buf].modified = false
 
   local width = math.floor(vim.o.columns * 0.6)

@@ -136,7 +136,7 @@ local function format_dotnet_json_logs()
     vim.api.nvim_win_set_buf(0, source_buf)
     vim.api.nvim_win_set_cursor(0, { source_line, 0 })
     vim.cmd("normal! zz")
-  end, { buffer = buf, desc = "Jump to the original log line" })
+  end, { buf = buf, desc = "Jump to the original log line" })
 end
 
 require("eckon.helper.custom-command").custom_command.add("Log: Format dotnet json", {

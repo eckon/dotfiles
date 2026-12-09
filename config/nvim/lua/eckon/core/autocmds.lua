@@ -49,4 +49,5 @@ autocmd("TextYankPost", {
       end
     end
   end,
+  group = augroup,
 })

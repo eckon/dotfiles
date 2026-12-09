@@ -46,7 +46,7 @@ vim.lsp.document_color.enable(true, {}, { style = "virtual" })
 -- - code lense
 -- - inline completion
 
-autocmd("lspattach", {
+autocmd("LspAttach", {
   desc = "Add lsp specific key maps for current buffer",
   callback = function(args)
     local bind_map = require("eckon.helper.utils").bind_map
