@@ -12,7 +12,6 @@ require("eckon.plugin.lsp.easy-dotnet")
 
 -- NOTE: this is just the default, other parts might overwrite it again (e.g. root_markers)
 vim.lsp.config("*", {
-  capabilities = require("blink.cmp").get_lsp_capabilities(),
   root_markers = { ".git" },
 })
 
