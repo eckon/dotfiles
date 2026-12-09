@@ -88,7 +88,6 @@ vim.opt.spelloptions = { "camel", "noplainbuffer" }
 -- use ripgrep for :grep if available
 if vim.fn.executable("rg") == 1 then
   vim.opt.grepprg = "rg --smart-case --vimgrep --no-heading --glob=!.git --hidden --regexp"
-  vim.opt.grepformat:prepend("%f:%l:%c:%m")
 end
 
 -- LSP diagnostics: show float on jump, no virtual lines
