@@ -1,6 +1,7 @@
 local ns = vim.api.nvim_create_namespace("yaml_base64")
 
 ---Format a value with `jq` when it is valid JSON, otherwise return it unchanged
+---@async
 ---@param value string
 ---@return string formatted
 ---@return boolean is_json
@@ -15,7 +16,10 @@ local function format_json(value)
     return value, true
   end
 
-  local result = vim.system({ "jq", "." }, { stdin = value, text = true }):wait()
+  -- `on_exit` is a fast event, schedule it to be allowed to use the api afterwards
+  local result = vim.async.await(function(done)
+    return vim.system({ "jq", "." }, { stdin = value, text = true }, vim.schedule_wrap(done))
+  end)
   if result.code ~= 0 or not result.stdout then
     return value, true
   end
@@ -45,6 +49,7 @@ local function value_under_cursor()
   return value and value:type() == "flow_node" and value or nil
 end
 
+---@async
 local function update_base64()
   local node = value_under_cursor()
   if not node then
@@ -61,8 +66,6 @@ local function update_base64()
     return
   end
 
-  local formatted, is_json = format_json(decoded)
-
   local source_buf = vim.api.nvim_get_current_buf()
 
   local start_row, start_col, end_row, end_col = node:range()
@@ -74,6 +77,8 @@ local function update_base64()
     right_gravity = false,
     end_right_gravity = true,
   })
+
+  local formatted, is_json = format_json(decoded)
 
   require("eckon.helper.utils").open_scratch(formatted, {
     filetype = is_json and "json" or "text",
@@ -114,6 +119,8 @@ end
 
 require("eckon.helper.custom-command").custom_command.add("YAML: Update base64", {
   desc = "Decode the base64 value under the cursor, update and save encoded value",
-  callback = update_base64,
+  callback = function()
+    vim.async.run("yaml-base64", update_base64):raise_on_error()
+  end,
   filetype = "yaml",
 })
