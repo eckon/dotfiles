@@ -62,6 +62,8 @@ vim.opt.listchars = {
 -- scrolling: keep 5 lines/columns visible, no line wrapping
 vim.opt.scrolloff = 5
 vim.opt.sidescrolloff = 5
+-- keep the scrolloff padding (and centering) at the end of the file
+vim.opt.scrolloffpad = 1
 vim.opt.wrap = false
 vim.opt.winborder = "single"
 
