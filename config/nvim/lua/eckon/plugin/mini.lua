@@ -15,6 +15,9 @@ require("mini.files").setup({
   windows = { preview = true, width_preview = 50 },
 })
 
+-- mini.files is the directory handler (`nvim .`, `:e dir/`), disable the built-in read-only listing
+vim.g.loaded_nvim_dir_plugin = 1
+
 local nmap = require("eckon.helper.utils").bind_map("n")
 nmap("<Leader>fe", function()
   require("mini.files").open(vim.api.nvim_buf_get_name(0))

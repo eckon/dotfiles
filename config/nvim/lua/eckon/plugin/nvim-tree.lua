@@ -9,6 +9,8 @@ require("mini.icons").mock_nvim_web_devicons()
 require("nvim-tree").setup({
   actions = { open_file = { quit_on_open = true } },
   git = { ignore = false },
+  -- only open the tree via mapping, directories are handled by mini.files
+  hijack_directories = { enable = false },
   renderer = {
     add_trailing = true,
     group_empty = true,
