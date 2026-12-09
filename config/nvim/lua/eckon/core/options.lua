@@ -105,4 +105,10 @@ vim.diagnostic.config({
 -- TODO: experimental feature, update accordingly to breaking changes etc.
 -- this will most likely be a basic feature toggle or enabled by default
 -- NOTE: to open messages use `:messages` or use `g<` also works for other pagers (like `:map` etc)
-require("vim._core.ui2").enable({ enable = true, msg = { targets = "msg" } })
+-- `<CR>` right after a `:` command with collapsed output (`[+x]`) opens the pager (`g<` works anytime)
+vim.opt.messagesopt = { "hit-enter", "history:1000", "progress:c", "pager:<CR>" }
+-- messages go to the msg window, output of `:` commands to the cmdline (to be expandable via pager)
+require("vim._core.ui2").enable({
+  enable = true,
+  msg = { targets = { default = "msg", list_cmd = "cmd", lua_print = "cmd", shell_out = "cmd" } },
+})
