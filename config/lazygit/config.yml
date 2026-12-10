@@ -78,3 +78,20 @@ customCommands:
           {{ .Form.Description | quote }}
 
         output: log
+      - key: 'B'
+        context: 'commits'
+        description: 'Start branch with prefix of selected commit'
+        loadingText: 'Creating branch...'
+
+        prompts:
+          - type: 'input'
+            key: 'Description'
+            title: 'Branch description:'
+
+        # prefix is the scope of "type(SCOPE): message"; branches off current HEAD
+        command: >-
+          /bin/bash -c 'subject="$1"; description="$2"; scope="$(printf "%s" "$subject" | sed -n "s/^[^(]*(\([^)]*\)).*/\1/p")"; [ -n "$scope" ] || { echo "No scope found in: $subject" >&2; exit 1; }; slug="$(printf "%s" "$description" | tr "[:upper:]" "[:lower:]" | tr -cs "[:alnum:]" "-" | sed "s/^-*//; s/-*$//")"; git switch -c "${scope}_${slug}"' --
+          {{ .SelectedLocalCommit.Name | quote }}
+          {{ .Form.Description | quote }}
+
+        output: log
