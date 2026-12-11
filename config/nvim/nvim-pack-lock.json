@@ -25,7 +25,7 @@
       "src": "https://github.com/folke/lazydev.nvim"
     },
     "mini.nvim": {
-      "rev": "76b6d4f51eaa6c0ff9c6ca3e4495076f2cf98316",
+      "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "nvim-lint": {
@@ -61,11 +61,11 @@
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "schemastore.nvim": {
-      "rev": "966d58c6cf5007a5ba3f668956a8a14c98aac34a",
+      "rev": "a02148073a242717b74c814b3f309ac96178d1ca",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "snacks.nvim": {
-      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
+      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
       "src": "https://github.com/folke/snacks.nvim"
     }
   }
