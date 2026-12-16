@@ -1,5 +1,5 @@
-# ignore configs that could include secrets etc. for custom scripts
-scripts/*.cfg
+# ignore local only script relevant parts
+scripts/tmp-*
 
 # ignore work specific git configs like work email etc.
 config/git/work
