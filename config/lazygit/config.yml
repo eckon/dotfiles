@@ -17,6 +17,10 @@ git:
 
 notARepository: 'skip'
 
+# deactivate update, this will be handled outside of lazygit
+update:
+  days: 0
+
 customCommands:
   - key: 'X'
     description: 'Custom commands'
