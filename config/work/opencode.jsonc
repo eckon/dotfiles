@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Merged on top of the global config for everything inside of `~/Development/work`
+  // NOTE: mcp servers are replaced and not merged, so they need their full definition here
+  "mcp": {
+    "servers": {
+      "dbhub": {
+        "type": "local",
+        // NOTE: can be locally started without ai for testing
+        // take the command, run it and only add `... npx @bytebase/dbhub@latest --transport http --port 8080 --config ~/Development/work/dbhub.toml` to it
+        "command": [
+          "sh",
+          "-c",
+          "PGPASSWORD=\"$(az account get-access-token --resource-type oss-rdbms --query accessToken -o tsv)\" exec npx -y @bytebase/dbhub@latest --config ~/Development/work/dbhub.toml",
+        ],
+        "disabled": false,
+      },
+    },
+  },
+}

@@ -59,22 +59,45 @@
     { "action": "shell", "resource": "markoff", "effect": "allow" },
     { "action": "shell", "resource": "markoff *", "effect": "allow" },
   ],
+  "providers": {
+    // Local models via llama.cpp, needs a running server:
+    // llama-server -hf huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF:UD-IQ4_XS \
+    //   --device Vulkan0 -c 131072 -np 1 --jinja --no-mmproj \
+    //   --alias qwen4-uncensored --host 127.0.0.1 --port 8081
+    "llama-cpp": {
+      "name": "llama.cpp (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8081/v1",
+        // Server has no auth, but clients might expect some key
+        "apiKey": "local",
+      },
+      "models": {
+        // Needs to match `--alias` of the server
+        "qwen4-uncensored": {
+          "name": "Qwen4 35B Uncensored",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          // Context needs to match `-c` of the server (with `-np 1`, otherwise it is split/shared)
+          "limit": { "context": 131072, "output": 16384 },
+        },
+      },
+    },
+  },
+  "agents": {
+    "local": {
+      "description": "Uncensored local model",
+      "mode": "primary",
+      "model": "llama-cpp/qwen4-uncensored",
+      // The local server only handles one request at a time
+      "permissions": [{ "action": "subagent", "resource": "*", "effect": "deny" }],
+    },
+  },
+  // Work specific parts (e.g. dbhub) are in `config/work/opencode.jsonc`
   "mcp": {
     "servers": {
       "coding-docs": {
         "type": "local",
         "command": ["npx", "-y", "@upstash/context7-mcp"],
-        "disabled": false,
-      },
-      "dbhub": {
-        "type": "local",
-        // NOTE: can be locally started without ai for testing
-        // take the command, run it and only add `... npx @bytebase/dbhub@latest --transport http --port 8080 --config ~/.config/opencode/dbhub.toml` to it
-        "command": [
-          "sh",
-          "-c",
-          "PGPASSWORD=\"$(az account get-access-token --resource-type oss-rdbms --query accessToken -o tsv)\" exec npx -y @bytebase/dbhub@latest --config ~/.config/opencode/dbhub.toml",
-        ],
         "disabled": false,
       },
       "chrome-devtools": {

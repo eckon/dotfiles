@@ -34,6 +34,8 @@ CONFIG_PATHS=(
   ["config/vscode/keybindings.json"]=".config/Code/User/keybindings.json"
   ["config/vscode/settings.json"]=".config/Code/User/settings.json"
   ["config/work/AGENTS.md"]="Development/work/AGENTS.md"
+  ["config/work/dbhub.toml"]="Development/work/dbhub.toml"
+  ["config/work/opencode.jsonc"]="Development/work/opencode.jsonc"
   ["config/worktrunk"]=".config/worktrunk"
 )
 
