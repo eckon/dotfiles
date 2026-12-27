@@ -60,10 +60,7 @@
     { "action": "shell", "resource": "markoff *", "effect": "allow" },
   ],
   "providers": {
-    // Local models via llama.cpp, needs a running server:
-    // llama-server -hf huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF:UD-IQ4_XS \
-    //   --device Vulkan0 -c 131072 -np 1 --jinja --no-mmproj \
-    //   --alias qwen4-uncensored --host 127.0.0.1 --port 8081
+    // Local models via llama.cpp, needs a running server: `llm-start` (see `config/fish/custom/llm.fish`)
     "llama-cpp": {
       "name": "llama.cpp (local)",
       "package": "@opencode/ai/providers/openai-compatible",
