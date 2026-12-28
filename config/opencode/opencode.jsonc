@@ -73,7 +73,7 @@
         // Needs to match `--alias` of the server
         "qwen4-uncensored": {
           "name": "Qwen4 35B Uncensored",
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
           // Context needs to match `-c` of the server (with `-np 1`, otherwise it is split/shared)
           "limit": { "context": 131072, "output": 16384 },
         },
